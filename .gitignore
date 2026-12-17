@@ -1,0 +1,20 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# macOS metadata
+.DS_Store
+._*
+
+# Local runtime staging, backups, and personal skill lessons
+rules/drafts/
+rules/backups/
+rules/skill_lessons.json
+*.tmp
+*.log
+
+# Virtual environments
+.venv/
+venv/

@@ -1,0 +1,5 @@
+# Harmless Clean File Sample
+# Purpose: Verify NO_MATCH outcome alongside suspicious_alert_sample.txt.
+
+This is an ordinary text document with no matching YARA rule patterns.
+Note: NO_MATCH means no rule matched, not a guarantee of safety.

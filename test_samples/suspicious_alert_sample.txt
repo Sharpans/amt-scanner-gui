@@ -1,0 +1,8 @@
+# Harmless YARA Alert Test Sample (Safe — Contains Marker Strings Only)
+# Purpose: Trigger default YARA rules in rules/default_rules.yar to verify
+#          alert detection (YARA_MATCH) and local AI alert explanation.
+
+sample_header = "AMT_SCANNER_TEST_FIXTURE"
+marker_alpha  = "COURSE_DEMO_MARKER"
+marker_beta   = "DEMO_ENCODED_BLOCK_PLACEHOLDER"
+note          = "This file is completely harmless and contains no executable payload."

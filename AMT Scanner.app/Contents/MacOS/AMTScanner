@@ -1,0 +1,38 @@
+#!/bin/bash
+set -euo pipefail
+
+export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+export TK_SILENCE_DEPRECATION=1
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+BUNDLE_PARENT="$(cd "$SCRIPT_DIR/../../.." && pwd)"
+
+if [ -f "$BUNDLE_PARENT/main.py" ]; then
+    PROJECT_DIR="$BUNDLE_PARENT"
+elif [ -f "$PWD/main.py" ]; then
+    PROJECT_DIR="$PWD"
+else
+    /usr/bin/osascript -e 'display dialog "Cannot locate main.py for AMT Scanner. Please keep AMT Scanner.app inside the amt-scanner-gui folder (or use a macOS Alias on Desktop/Dock)." buttons {"OK"} default button "OK" with icon stop with title "AMT Scanner"'
+    exit 1
+fi
+
+PYTHON_BIN=""
+for candidate in \
+    "/opt/homebrew/bin/python3" \
+    "/opt/homebrew/bin/python3.14" \
+    "/opt/homebrew/bin/python3.12" \
+    "/usr/local/bin/python3" \
+    "$(command -v python3 || true)"; do
+    if [ -n "$candidate" ] && [ -x "$candidate" ]; then
+        PYTHON_BIN="$candidate"
+        break
+    fi
+done
+
+if [ -z "$PYTHON_BIN" ]; then
+    /usr/bin/osascript -e 'display dialog "Python 3 was not found. Please install Python 3 with Tkinter to run AMT Scanner." buttons {"OK"} default button "OK" with icon stop with title "AMT Scanner"'
+    exit 1
+fi
+
+cd "$PROJECT_DIR"
+exec "$PYTHON_BIN" "$PROJECT_DIR/main.py" 2>>/tmp/amt-scanner-gui.log
